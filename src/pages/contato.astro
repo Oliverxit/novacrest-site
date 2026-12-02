@@ -2,34 +2,51 @@
 import LayoutBase from '../layouts/LayoutBase.astro';
 import Cartao from '../components/Cartao.astro';
 import { empresa } from '../data/empresa.js';
+
+const { logradouro, complemento, bairro, cidadeEstado, cep } = empresa.contato.endereco;
+const linhaLogradouro = complemento ? `${logradouro}, ${complemento}` : logradouro;
 ---
 
-<LayoutBase 
-	titulo="Fale Conosco" 
+<LayoutBase
+	titulo="Fale Conosco"
 	descricao={`Entre em contato com a ${empresa.nome}.`}
 >
 	<section class="secao">
-		<div class="container">
-			<div class="cabecalho-secao">
+		<div class="container contato-grade">
+			<header class="contato-intro">
+				<span class="eyebrow eyebrow-ciano">Contato Direto</span>
 				<h1>Fale Conosco</h1>
-				<p>Deseja construir uma solução de software sob medida para o seu negócio? Entre em contato com a {empresa.nome}!</p>
-			</div>
+				<p>
+					Deseja construir uma solução de software sob medida para o seu negócio? Entre em contato com a {empresa.nome}.
+				</p>
+				<div class="divisor-marca"></div>
+			</header>
 
-			<div class="grid-contato">
-				<Cartao>
-					<h2>Nossa Sede</h2>
-					<address>
-						{empresa.contato.endereco.logradouro}, {empresa.contato.endereco.complemento}<br/>
-						{empresa.contato.endereco.bairro}<br/>
-						{empresa.contato.endereco.cidadeEstado}<br/>
-						CEP: {empresa.contato.endereco.cep}
-					</address>
+			<div class="contato-blocos">
+				<Cartao destaque={true}>
+					<span class="rotulo-bloco rotulo-ouro">Canais Digitais</span>
+					<h2>Atendimento & E-mail</h2>
+					<div class="item-contato">
+						<span class="rotulo-campo">E-mail</span>
+						<a href={`mailto:${empresa.contato.email}`} class="valor-destaque">
+							{empresa.contato.email}
+						</a>
+					</div>
+					<div class="item-contato">
+						<span class="rotulo-campo">Telefone</span>
+						<p class="valor-simples">{empresa.contato.telefone}</p>
+					</div>
 				</Cartao>
 
-				<Cartao>
-					<h2>Canais Digitais</h2>
-					<p><strong>E-mail:</strong> <a href={`mailto:${empresa.contato.email}`}>{empresa.contato.email}</a></p>
-					<p><strong>Telefone:</strong> {empresa.contato.telefone}</p>
+				<Cartao variante="lateral">
+					<span class="rotulo-bloco rotulo-ciano">Localização</span>
+					<h2>Nossa Sede</h2>
+					<address class="endereco-sede">
+						<p>{linhaLogradouro}</p>
+						{bairro && <p>{bairro}</p>}
+						{cidadeEstado && <p>{cidadeEstado}</p>}
+						{cep && <p class="cep">CEP: {cep}</p>}
+					</address>
 				</Cartao>
 			</div>
 		</div>
@@ -37,36 +54,108 @@ import { empresa } from '../data/empresa.js';
 </LayoutBase>
 
 <style>
-	.cabecalho-secao {
-		margin-bottom: 3rem;
-	}
-
-	.cabecalho-secao p {
-		font-size: 1.125rem;
-		color: var(--cor-texto-secundario);
-	}
-
-	.grid-contato {
+	.contato-grade {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		gap: 2rem;
+		grid-template-columns: 0.9fr 1.1fr;
+		gap: clamp(2rem, 4vw, 3.5rem);
+		align-items: start;
 	}
 
-	.grid-contato h2 {
-		font-size: 1.5rem;
-		margin-bottom: 1rem;
-		color: var(--cor-secundaria);
+	.contato-intro p {
+		margin-top: 0.9rem;
+		font-size: 1.08rem;
+		line-height: 1.74;
 	}
 
-	address {
+	.contato-blocos {
+		display: grid;
+		gap: 1.75rem;
+	}
+
+	.rotulo-bloco {
+		display: inline-block;
+		font-size: 0.74rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		margin-bottom: 0.45rem;
+	}
+
+	.rotulo-ouro {
+		color: var(--cor-ouro-escuro);
+	}
+
+	.rotulo-ciano {
+		color: var(--cor-ciano-escuro);
+	}
+
+	.contato-blocos h2 {
+		font-family: var(--fonte-base);
+		font-size: 1.35rem;
+		font-weight: 700;
+		margin-bottom: 1.15rem;
+	}
+
+	.item-contato {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		padding-block: 0.65rem;
+		border-top: 1px solid var(--cor-borda);
+	}
+
+	.item-contato:first-of-type {
+		border-top: none;
+		padding-top: 0;
+	}
+
+	.rotulo-campo {
+		font-size: 0.78rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--cor-texto-suave);
+	}
+
+	.valor-destaque {
+		font-size: 1.05rem;
+		font-weight: 700;
+		color: var(--cor-ciano-escuro);
+	}
+
+	.valor-destaque:hover {
+		color: var(--cor-ouro-escuro);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.valor-simples {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--cor-primaria);
+	}
+
+	.endereco-sede {
 		font-style: normal;
 	}
 
-	.grid-contato p {
-		margin-bottom: 0.5rem;
+	.endereco-sede p {
+		margin-bottom: 0.35rem;
+		color: var(--cor-texto);
 	}
 
-	.grid-contato p:last-child {
+	.endereco-sede .cep {
+		margin-top: 0.5rem;
 		margin-bottom: 0;
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--cor-texto-suave);
+	}
+
+	@media (max-width: 860px) {
+		.contato-grade {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>

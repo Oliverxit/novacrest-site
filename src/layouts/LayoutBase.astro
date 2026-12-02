@@ -7,17 +7,27 @@ import { empresa } from '../data/empresa.js';
 const { titulo, descricao } = Astro.props;
 ---
 
+<!doctype html>
 <html lang="pt-BR">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#08111e" />
 		<meta name="description" content={descricao} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+
 		<title>{titulo} | {empresa.nome}</title>
 	</head>
 	<body>
 		<Header />
-		<main>
+		<main id="conteudo-principal">
 			<slot />
 		</main>
 		<Footer />

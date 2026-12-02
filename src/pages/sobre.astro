@@ -4,24 +4,27 @@ import Cartao from '../components/Cartao.astro';
 import { empresa } from '../data/empresa.js';
 ---
 
-<LayoutBase 
-	titulo="Sobre Nós" 
+<LayoutBase
+	titulo="Sobre Nós"
 	descricao={`Conheça a história e os valores da ${empresa.nome}.`}
 >
 	<section class="secao">
 		<div class="container">
-			<div class="bloco-texto">
+			<header class="topo-sobre">
+				<span class="eyebrow">Nossa Trajetória</span>
 				<h1>Sobre a {empresa.nome}</h1>
 				<p class="historia">{empresa.historia}</p>
-			</div>
+			</header>
 
-			<div class="grid-missao-visao">
-				<Cartao>
+			<div class="grid-diretrizes">
+				<Cartao variante="lateral">
+					<span class="rotulo-diretriz rotulo-ouro">01 · Propósito</span>
 					<h2>Missão</h2>
 					<p>{empresa.missao}</p>
 				</Cartao>
-				
-				<Cartao>
+
+				<Cartao variante="lateral">
+					<span class="rotulo-diretriz rotulo-ciano">02 · Futuro</span>
 					<h2>Visão</h2>
 					<p>{empresa.visao}</p>
 				</Cartao>
@@ -31,10 +34,20 @@ import { empresa } from '../data/empresa.js';
 
 	<section class="secao secao-alt">
 		<div class="container">
-			<h2 class="titulo-valores">Nossos Valores</h2>
+			<div class="cabecalho-valores">
+				<div>
+					<span class="eyebrow eyebrow-ciano">O Que Nos Move</span>
+					<h2>Nossos Valores</h2>
+					<div class="divisor-marca"></div>
+				</div>
+			</div>
+
 			<div class="grid-valores">
-				{empresa.valores.map((valor) => (
+				{empresa.valores.map((valor, index) => (
 					<Cartao destaque={true}>
+						<span class="indice-valor">
+							{String(index + 1).padStart(2, '0')}
+						</span>
 						<h3>{valor.titulo}</h3>
 						<p>{valor.descricao}</p>
 					</Cartao>
@@ -45,40 +58,83 @@ import { empresa } from '../data/empresa.js';
 </LayoutBase>
 
 <style>
-	.bloco-texto {
-		margin-bottom: 3rem;
-		max-width: 800px;
+	.topo-sobre {
+		max-width: 780px;
+		margin-bottom: 3.25rem;
 	}
 
 	.historia {
-		font-size: 1.125rem;
-		color: var(--cor-texto-secundario);
+		margin-top: 1rem;
+		font-size: 1.12rem;
+		line-height: 1.78;
 	}
 
-	.grid-missao-visao {
+	.grid-diretrizes {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 		gap: 2rem;
 	}
 
-	.grid-missao-visao h2 {
-		font-size: 1.5rem;
-		color: var(--cor-secundaria);
+	.rotulo-diretriz {
+		display: inline-block;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		margin-bottom: 0.5rem;
 	}
 
-	.titulo-valores {
-		margin-bottom: 2rem;
+	.rotulo-ouro {
+		color: var(--cor-ouro-escuro);
+	}
+
+	.rotulo-ciano {
+		color: var(--cor-ciano-escuro);
+	}
+
+	.grid-diretrizes h2 {
+		font-size: 1.55rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.grid-diretrizes p {
+		margin: 0;
+		line-height: 1.7;
+	}
+
+	.cabecalho-valores {
+		margin-bottom: 2.5rem;
 	}
 
 	.grid-valores {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 2rem;
+		grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+		gap: 1.75rem;
+	}
+
+	.indice-valor {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-family: var(--fonte-titulo);
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--cor-ouro-escuro);
+		background: rgba(217, 160, 38, 0.12);
+		border: 1px solid rgba(217, 160, 38, 0.28);
+		border-radius: var(--raio-sm);
+		padding: 0.25rem 0.6rem;
+		margin-bottom: 1rem;
 	}
 
 	.grid-valores h3 {
-		font-size: 1.25rem;
-		color: var(--cor-secundaria);
-		margin-bottom: 0.5rem;
+		color: var(--cor-primaria);
+		margin-bottom: 0.55rem;
+	}
+
+	.grid-valores p {
+		margin: 0;
+		font-size: 0.96rem;
+		line-height: 1.68;
 	}
 </style>

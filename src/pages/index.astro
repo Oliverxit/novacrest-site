@@ -4,23 +4,41 @@ import Cartao from '../components/Cartao.astro';
 import { empresa } from '../data/empresa.js';
 ---
 
-<LayoutBase 
-	titulo="Início" 
+<LayoutBase
+	titulo="Início"
 	descricao={`Bem-vindo à ${empresa.nome}. ${empresa.slogan}`}
 >
 	<section class="hero">
-		<div class="container">
-			<h1>{empresa.slogan}</h1>
-			<p class="hero-descricao">Boas-vindas ao site da {empresa.nome}.</p>
-			<p class="hero-descricao">{empresa.missao}</p>
-			<a href="/contato" class="btn">Fale Conosco</a>
+		<div class="container hero-grade">
+			<div class="hero-principal">
+				<span class="eyebrow eyebrow-claro">{empresa.nome}</span>
+				<p class="hero-boas-vindas">Boas-vindas à {empresa.nome}</p>
+				<h1>{empresa.slogan}</h1>
+				<div class="acoes-grupo hero-acoes">
+					<a href="/contato" class="btn btn-primario">Fale Conosco</a>
+					<a href="/sobre" class="btn btn-vidro">Conheça a Empresa</a>
+				</div>
+			</div>
+
+			<aside class="hero-painel" aria-label="Resumo da missão">
+				<span class="painel-rotulo">Nossa Missão</span>
+				<p class="painel-texto">{empresa.missao}</p>
+				<a href="/equipe" class="painel-link">
+					Conhecer a equipe técnica <span aria-hidden="true">→</span>
+				</a>
+			</aside>
 		</div>
 	</section>
 
-	<section class="publico secao secao-alt">
-		<div class="container">
-			<h2>Quem Atendemos</h2>
-			<Cartao>
+	<section class="secao secao-alt">
+		<div class="container publico-grade">
+			<div class="publico-intro">
+				<span class="eyebrow eyebrow-ciano">Parcerias & Impacto</span>
+				<h2>Quem Atendemos</h2>
+				<div class="divisor-marca"></div>
+			</div>
+
+			<Cartao variante="lateral">
 				<p class="texto-publico">{empresa.publicoAlvo}</p>
 			</Cartao>
 		</div>
@@ -29,33 +47,105 @@ import { empresa } from '../data/empresa.js';
 
 <style>
 	.hero {
+		position: relative;
 		background: var(--degrade-hero);
 		color: var(--cor-texto-invertido);
-		padding: 6rem 0;
+		padding-block: clamp(4.5rem, 9vw, 7.25rem);
+		overflow: hidden;
+	}
+
+	.hero::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background:
+			radial-gradient(circle at 82% 22%, rgba(243, 194, 70, 0.16) 0%, transparent 45%),
+			radial-gradient(circle at 18% 82%, rgba(0, 170, 224, 0.15) 0%, transparent 48%);
+		pointer-events: none;
+	}
+
+	.hero-grade {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: 1.35fr 0.9fr;
+		gap: clamp(2rem, 4vw, 3.5rem);
+		align-items: center;
+	}
+
+	.hero-boas-vindas {
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--cor-ciano-brilho);
+		margin-bottom: 0.65rem;
 	}
 
 	.hero h1 {
-		color: var(--cor-texto-invertido);
-		font-size: 3rem;
-		margin-bottom: 1.5rem;
-		line-height: 1.1;
-		max-width: 800px;
+		background: linear-gradient(135deg, #ffffff 30%, var(--cor-ouro-claro) 100%);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
 	}
 
-	.hero-descricao {
-		font-size: 1.25rem;
-		max-width: 700px;
-		margin-bottom: 2rem;
+	.hero-acoes {
+		margin-top: 2rem;
+	}
+
+	.hero-painel {
+		background: rgba(255, 255, 255, 0.05);
+		border: 1px solid rgba(251, 191, 36, 0.24);
+		border-radius: var(--raio-lg);
+		padding: clamp(1.5rem, 3vw, 2.25rem);
+		backdrop-filter: blur(10px);
+	}
+
+	.painel-rotulo {
+		display: inline-block;
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--cor-ouro-brilho);
+		margin-bottom: 0.75rem;
+	}
+
+	.painel-texto {
 		color: var(--cor-texto-invertido-suave);
+		font-size: 1.02rem;
+		line-height: 1.72;
+		margin-bottom: 1.5rem;
 	}
 
-	.publico h2 {
-		margin-bottom: 2rem;
+	.painel-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		color: var(--cor-ciano-brilho);
+		font-weight: 700;
+		font-size: 0.92rem;
+	}
+
+	.painel-link:hover {
+		color: var(--cor-ouro-claro);
+	}
+
+	.publico-grade {
+		display: grid;
+		grid-template-columns: 0.85fr 1.15fr;
+		gap: clamp(2rem, 4vw, 3.5rem);
+		align-items: start;
 	}
 
 	.texto-publico {
-		margin-bottom: 0;
-		font-size: 1.125rem;
-		color: var(--cor-texto-secundario);
+		margin: 0;
+		font-size: 1.1rem;
+		line-height: 1.78;
+		color: var(--cor-texto);
+	}
+
+	@media (max-width: 860px) {
+		.hero-grade,
+		.publico-grade {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>

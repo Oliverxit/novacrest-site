@@ -55,6 +55,13 @@ export const empresa = {
       foto: "/images/antony.jpg",
       alt: "Foto de Antony Starr",
       descricao: "Responsável pelo suporte técnico aos clientes e pelo sucesso do cliente (Customer Success & IT Support)."
+    },
+    {
+      nome: "Jensen Ackles",
+      cargo: "Chief Product Officer (CPO)",
+      foto: "/images/jensen.jpg",
+      alt: "Foto de Jensen Ackles",
+      descricao: "Diretor de produto (CPO), responsável pela visão de produto, estratégia e evolução das soluções da NOVACREST."
     }
   ]
 };

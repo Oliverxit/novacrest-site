@@ -1,27 +1,71 @@
 ---
-const { destaque } = Astro.props;
+const { destaque = false, variante = 'padrao' } = Astro.props;
 ---
 
-<div class:list={['cartao', { 'cartao-destaque': destaque }]}>
+<article
+	class:list={[
+		'cartao',
+		`cartao--${variante}`,
+		{ 'cartao--destaque': destaque },
+	]}
+>
 	<slot />
-</div>
+</article>
 
 <style>
 	.cartao {
-		background-color: var(--cor-fundo);
+		position: relative;
+		background: var(--cor-fundo-cartao);
 		border: 1px solid var(--cor-borda);
-		border-radius: var(--borda-raio);
-		padding: 2rem;
+		border-radius: var(--raio-md);
+		padding: clamp(1.5rem, 3vw, 2.25rem);
 		box-shadow: var(--sombra-cartao);
-		transition: transform 0.2s ease, box-shadow 0.2s ease;
+		transition: var(--transicao);
 	}
 
 	.cartao:hover {
 		transform: translateY(-4px);
-		box-shadow: var(--sombra-cartao-hover);
+		box-shadow: var(--sombra-hover);
+		border-color: var(--cor-borda-ouro);
 	}
 
-	.cartao-destaque {
-		border-top: 4px solid var(--cor-secundaria);
+	/* Variante com barra lateral em degradê */
+	.cartao--lateral {
+		overflow: hidden;
+	}
+
+	.cartao--lateral::before {
+		content: '';
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 4px;
+		background: var(--degrade-marca);
+		opacity: 0.75;
+		transition: var(--transicao);
+	}
+
+	.cartao--lateral:hover::before {
+		width: 6px;
+		opacity: 1;
+	}
+
+	/* Variante em destaque com borda superior da marca */
+	.cartao--destaque {
+		border-color: var(--cor-borda-ouro);
+		overflow: hidden;
+	}
+
+	.cartao--destaque::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3.5px;
+		background: var(--degrade-marca);
+	}
+
+	.cartao--destaque:hover {
+		border-color: var(--cor-borda-ciano);
 	}
 </style>

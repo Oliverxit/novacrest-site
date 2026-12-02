@@ -2,75 +2,203 @@
 import { empresa } from '../data/empresa.js';
 
 const currentPath = Astro.url.pathname;
+
+const links = [
+	{ href: '/', label: 'Início', ativo: currentPath === '/' },
+	{ href: '/sobre', label: 'Sobre', ativo: currentPath.startsWith('/sobre') },
+	{ href: '/equipe', label: 'Equipe', ativo: currentPath.startsWith('/equipe') },
+];
 ---
 
 <header class="cabecalho">
-	<div class="faixa-topo"></div>
-	<div class="container cabecalho-container">
-		<a href="/">
-			<img 
-				src="/images/logo.png" 
-				alt={`Logotipo da ${empresa.nome}`} 
-				class="logo-img" 
+	<div class="container cabecalho-interno">
+		<a href="/" class="marca-link" aria-label={`Página inicial da ${empresa.nome}`}>
+			<img
+				src="/images/logo.png"
+				alt={`Logotipo da ${empresa.nome}`}
+				class="logo-img"
 			/>
 		</a>
 
-		<nav class="navegacao">
+		<nav class="navegacao" aria-label="Navegação principal">
 			<ul>
-				<li><a href="/" class:list={[{ ativo: currentPath === '/' }]}>Início</a></li>
-				<li><a href="/sobre" class:list={[{ ativo: currentPath.startsWith('/sobre') }]}>Sobre</a></li>
-				<li><a href="/equipe" class:list={[{ ativo: currentPath.startsWith('/equipe') }]}>Equipe</a></li>
-				<li><a href="/contato" class:list={[{ ativo: currentPath.startsWith('/contato') }]}>Contato</a></li>
+				{links.map((item) => (
+					<li>
+						<a href={item.href} class:list={[{ ativo: item.ativo }]}>
+							{item.label}
+						</a>
+					</li>
+				))}
 			</ul>
 		</nav>
+
+		<div class="cabecalho-acao">
+			<a
+				href="/contato"
+				class:list={['link-contato', { ativo: currentPath.startsWith('/contato') }]}
+			>
+				<span>Contato</span>
+				<span class="seta" aria-hidden="true">→</span>
+			</a>
+		</div>
 	</div>
 </header>
 
 <style>
-	.faixa-topo {
-		height: 4px;
+	.cabecalho {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		background-color: rgba(255, 255, 255, 0.92);
+		backdrop-filter: blur(14px);
+		-webkit-backdrop-filter: blur(14px);
+		border-bottom: 1px solid var(--cor-borda);
+	}
+
+	.cabecalho::before {
+		content: '';
+		display: block;
+		height: 3px;
+		width: 100%;
 		background: var(--degrade-marca);
 	}
 
-	.cabecalho {
-		background-color: var(--cor-fundo);
-		border-bottom: 1px solid var(--cor-borda);
-		padding-bottom: 1rem;
+	.cabecalho-interno {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.25rem;
+		padding-block: 0.8rem;
+		min-height: 70px;
 	}
 
-	.cabecalho-container {
-		display: flex;
-		justify-content: space-between;
+	.marca-link {
+		display: inline-flex;
 		align-items: center;
-		flex-wrap: wrap;
-		gap: 1.5rem;
-		padding-top: 1.5rem;
+		flex-shrink: 0;
+		transform: translate3d(0, 0, 0);
+		transition: transform 0.22s ease, filter 0.22s ease;
+	}
+
+	.marca-link:hover,
+	.marca-link:active,
+	.marca-link:focus-visible {
+		transform: translate3d(0, 0, 0);
+		filter: drop-shadow(0 4px 12px rgba(217, 160, 38, 0.22));
 	}
 
 	.logo-img {
-		height: 60px; /* Logo maior e legível */
+		height: 46px;
 		width: auto;
-		display: block;
 	}
 
 	.navegacao ul {
 		list-style: none;
 		display: flex;
-		flex-wrap: wrap;
-		gap: 1.5rem;
+		align-items: center;
+		gap: 0.35rem;
 	}
 
 	.navegacao a {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.45rem 0.9rem;
+		border-radius: var(--raio-pill);
+		font-size: 0.92rem;
 		font-weight: 600;
-		color: var(--cor-texto);
-		padding: 0.5rem 0;
-		border-bottom: 2px solid transparent;
+		color: var(--cor-texto-secundario);
+		white-space: nowrap;
+		transform: translate3d(0, 0, 0);
+		transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 	}
 
 	.navegacao a:hover,
+	.navegacao a:active,
+	.navegacao a:focus-visible {
+		transform: translate3d(0, 0, 0);
+	}
+
+	.navegacao a:hover {
+		color: var(--cor-primaria);
+		background-color: var(--cor-fundo-alt);
+	}
+
 	.navegacao a.ativo {
-		color: var(--cor-secundaria);
-		border-bottom-color: var(--cor-secundaria);
-		text-decoration: none;
+		color: var(--cor-primaria);
+		font-weight: 700;
+		background: linear-gradient(
+			135deg,
+			rgba(243, 194, 70, 0.18),
+			rgba(0, 170, 224, 0.14)
+		);
+		box-shadow: inset 0 0 0 1px rgba(217, 160, 38, 0.32);
+	}
+
+	.cabecalho-acao {
+		flex-shrink: 0;
+	}
+
+	.link-contato {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.5rem 1rem;
+		border-radius: var(--raio-sm);
+		font-size: 0.88rem;
+		font-weight: 700;
+		color: var(--cor-primaria);
+		border: 1px solid var(--cor-borda-forte);
+		background: var(--cor-fundo);
+		white-space: nowrap;
+		transform: translate3d(0, 0, 0);
+		transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+	}
+
+	.link-contato:hover,
+	.link-contato:active,
+	.link-contato:focus-visible,
+	.link-contato.ativo {
+		transform: translate3d(0, 0, 0);
+		border-color: var(--cor-ouro);
+		background: rgba(217, 160, 38, 0.09);
+		color: var(--cor-ouro-escuro);
+	}
+
+	.link-contato .seta {
+		display: inline-block;
+		color: var(--cor-ciano-escuro);
+		transform: translate3d(0, 0, 0);
+		transition: transform 0.2s ease;
+	}
+
+	.link-contato:hover .seta {
+		transform: translate3d(3px, 0, 0);
+	}
+
+	.link-contato:active .seta {
+		transform: translate3d(0, 0, 0);
+	}
+
+	@media (max-width: 640px) {
+		.cabecalho-interno {
+			flex-wrap: wrap;
+			row-gap: 0.65rem;
+		}
+
+		.logo-img {
+			height: 40px;
+		}
+
+		.navegacao {
+			order: 3;
+			width: 100%;
+			overflow-x: auto;
+			padding-bottom: 0.2rem;
+		}
+
+		.navegacao a {
+			padding: 0.4rem 0.75rem;
+			font-size: 0.88rem;
+		}
 	}
 </style>
